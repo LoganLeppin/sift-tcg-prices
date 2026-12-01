@@ -1,0 +1,21 @@
+{
+  "_readme": "Manual fixes for matching YGOPRODeck printings to TCGplayer products. Rarity names are written as each site spells them (case, spaces and apostrophes don't matter). Aliases are only tried when the printing's own rarity finds nothing. See README.md.",
+  "rarityAliases": {
+    "Short Print": ["Common"],
+    "Super Short Print": ["Common"],
+    "Collector's Rare": ["Prismatic Collector's Rare"],
+    "Ultimate Rare": ["Prismatic Ultimate Rare"],
+    "Starfoil": ["Starfoil Rare"],
+    "Ultra Rare (Pharaoh's Rare)": ["Ultra Pharaoh's Rare"],
+    "Duel Terminal Normal Parallel Rare": ["Duel Terminal Technology Common"],
+    "Duel Terminal Ultra Parallel Rare": ["Duel Terminal Technology Ultra Rare"]
+  },
+  "setRarityAliases": {},
+  "placeholderRarities": ["New", "New artwork", "Reprint", "European & Oceanian debut", "2", "3"],
+  "regionFallbacks": {
+    "E": ["EN", ""],
+    "A": ["EN", ""],
+    "PT": ["EN"]
+  },
+  "printings": {}
+}

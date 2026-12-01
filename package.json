@@ -1,0 +1,14 @@
+{
+  "name": "sift-tcg-prices",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daily TCGplayer price snapshot (via tcgcsv.com) matched to YGOPRODeck printings, for the Sift TCG app.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "sync": "node src/sync.ts"
+  }
+}

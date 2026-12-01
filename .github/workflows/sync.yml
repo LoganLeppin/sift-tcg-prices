@@ -1,0 +1,51 @@
+name: Daily price sync
+
+on:
+  schedule:
+    # tcgcsv refreshes around 20:00 UTC; run a bit after.
+    - cron: '40 21 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Rebuild even if tcgcsv has not updated since the last run
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      changed: ${{ steps.sync.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm test
+      - id: sync
+        run: node src/sync.ts --out site --previous "https://loganleppin.github.io/sift-tcg-prices" ${{ inputs.force && '--force' || '' }}
+      - if: steps.sync.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
