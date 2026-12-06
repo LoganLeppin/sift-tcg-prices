@@ -28,7 +28,8 @@ export type Overrides = {
   printings?: Record<string, { productIds?: number[]; none?: boolean; approx?: boolean }>;
 };
 
-export type MatchMethod = 'exact' | 'alias' | 'placeholder' | 'regional' | 'override';
+/** `number`: Pokémon only, matched on the card number when the names are spelled differently. */
+export type MatchMethod = 'exact' | 'alias' | 'placeholder' | 'regional' | 'override' | 'number';
 
 export type PrintingMatch = {
   setCode: string;

@@ -33,12 +33,14 @@ export type PriceFile = {
 const money = (value: number | null | undefined) =>
   value === null || value === undefined || !Number.isFinite(value) ? null : Math.round(value * 100) / 100;
 
+/** `editionOf` turns a TCGplayer price sub-type into the app's edition id (Pokémon: its finishes). */
 export function buildPriceFile(
   matches: PrintingMatch[],
   prices: Map<number, TcgPrice[]>,
   groupNames: Map<number, string>,
   tcgcsvUpdatedAt: string,
-  builtAt: string
+  builtAt: string,
+  editionOf: (subTypeName: string) => string = editionFromSubType
 ): { file: PriceFile; matchedWithoutPrice: number } {
   const usedGroups = new Set<number>();
   const printings: PrintingEntry[] = [];
@@ -51,7 +53,7 @@ export function buildPriceFile(
       const editions: EditionPrice[] = rows
         .filter((row) => [row.marketPrice, row.lowPrice, row.midPrice].some((v) => v !== null))
         .map((row) => [
-          editionFromSubType(row.subTypeName),
+          editionOf(row.subTypeName),
           money(row.marketPrice),
           money(row.lowPrice),
           money(row.midPrice),
